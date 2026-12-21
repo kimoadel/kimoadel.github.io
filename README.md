@@ -1,1 +1,0 @@
-# kimoadel.github.io
