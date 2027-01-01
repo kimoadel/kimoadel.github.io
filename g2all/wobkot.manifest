@@ -1,0 +1,23 @@
+CACHE MANIFEST 
+
+CACHE:
+../img.jpg
+style.css
+goldhen_2.4b19.bin
+index.html
+wobkot\kernel.js
+wobkot\main.js
+wobkot\misc.js
+wobkot\userland.js
+wobkot\worker.js
+wobkot\ps4\afterglow.js
+wobkot\ps4\impl.js
+
+NETWORK:
+*
+# Full background visible - no crop
+# Background fills full PS4 viewport edge-to-edge
+# Kimo status placement and Arabic messages update 2026-12-21
+# Kimo Arabic status text and clean footer update 2026-12-21
+# Kimo status moved above gold banner; hide exploit counters 2026-12-21
+# Kimo status raised above gold banner 2026-12-21
