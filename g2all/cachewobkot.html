@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html manifest="wobkot.manifest">
+<head>
+<title>PS4 [5.05] 7.00 - 14.02 FW GoldHEN Host by Kimo Gaming</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<script>
+history.replaceState(null,null,'index.html');var histlength=history.length;history.go(-histlength);
+
+(function () {
+  var app = window.applicationCache;
+  var msg = document.getElementById('msgs');
+  var bar = document.getElementById('cacheProgressInner');
+  var pct = document.getElementById('cachePercent');
+  function show(text, value) {
+    if (msg) msg.innerHTML = text;
+    if (bar && value !== null && value !== undefined) bar.style.width = value + '%';
+    if (pct && value !== null && value !== undefined) pct.textContent = value + '%';
+  }
+  if (!app) {
+    show('المتصفح لا يدعم التخزين دون إنترنت', null);
+    return;
+  }
+  app.addEventListener('checking', function () { show('جاري فحص ملفات الكاش...', 0); }, false);
+  app.addEventListener('downloading', function () { show('رجاء الانتظار، جاري تحميل الكاش...', 0); }, false);
+  app.addEventListener('progress', function (e) {
+    var n = (e && e.total > 0) ? Math.max(0, Math.min(100, Math.round(e.loaded * 100 / e.total))) : null;
+    show(n === null ? 'رجاء الانتظار، جاري تحميل ملفات الكاش...' : 'جاري تحميل الكاش...', n);
+  }, false);
+  app.addEventListener('cached', function () {
+    show('تم تحميل الكاش بنجاح 100% ✔', 100);
+    try { localStorage.setItem('kimoCacheReady', 'yes'); } catch (e) {}
+  }, false);
+  app.addEventListener('updateready', function () {
+    show('تم تحديث الكاش بنجاح 100% ✔', 100);
+    try { app.swapCache(); } catch (e) {}
+    try { localStorage.setItem('kimoCacheReady', 'yes'); } catch (e) {}
+  }, false);
+  app.addEventListener('noupdate', function () {
+    show('الكاش محمّل بالفعل 100% ✔', 100);
+    try { localStorage.setItem('kimoCacheReady', 'yes'); } catch (e) {}
+  }, false);
+  app.addEventListener('error', function () {
+    show('تعذّر تحميل الكاش. راجع الاتصال وأعد المحاولة.', null);
+    try { localStorage.removeItem('kimoCacheReady'); } catch (e) {}
+  }, false);
+  show('رجاء الانتظار، جاري تحميل الكاش...', 0);
+})();
+
+</script>
+
+</body>
+</html>
