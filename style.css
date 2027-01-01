@@ -1,0 +1,47 @@
+
+html, body {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+}
+html {
+  min-height: 100vh;
+  background: #000 url("img.jpg") center center / 100% 100% no-repeat fixed;
+}
+body { min-height: 100vh; background: transparent; color: #fff; text-align: center; }
+#msgs, #cacheStatus {
+  position: fixed !important;
+  left: 0 !important; right: 0 !important;
+  bottom: 19vh !important;
+  z-index: 99999 !important;
+  margin: 0 auto !important;
+  padding: 5px 10px !important;
+  width: 94% !important;
+  box-sizing: border-box !important;
+  color: #fff !important;
+  text-align: center !important;
+  font: bold 22px/1.25 Arial, sans-serif !important;
+  text-shadow: 0 2px 4px #00102e, 0 0 10px #007cff, 2px 2px 3px #000 !important;
+  background: rgba(0, 12, 45, .35) !important;
+  border-radius: 8px !important;
+  pointer-events: none !important;
+}
+#cacheProgressOuter {
+  width: min(82vw, 680px);
+  height: 15px;
+  margin: 7px auto 0;
+  border: 2px solid #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  background: rgba(0,0,0,.65);
+  box-shadow: 0 0 9px #00aaff;
+}
+#cacheProgressInner {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg,#00d9ff,#166dff,#e000ff);
+  transition: width .15s linear;
+}
+#cachePercent { font-size: 17px; margin-top: 3px; }
+h1:not(#msgs) { text-shadow: 0 2px 5px #000, 0 0 8px #005dff; }
